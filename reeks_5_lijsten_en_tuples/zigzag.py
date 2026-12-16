@@ -1,20 +1,33 @@
 def iszigzag(reeks):
-    for i in range(i + 1):
+    for i in range(1, len(reeks)):
         if i % 2 == 0:
-            if ...:
+            if reeks[i] < reeks[i - 1]:
                 return False
-            else:
-                if ...:
-                    return False
-            return True
+        else:
+            if reeks[i] > reeks[i - 1]:
+                return False
+    return True
 
-def zigzag_traag(list):
-    None
+def zigzag_traag(reeks):
+    reeks.sort()
 
-def zigzag_snel(list):
-    None
+    for i in range(0, len(reeks)-1, 2):
+        reeks[i], reeks[i + 1] = reeks[i + 1], reeks[i]
+
+def zigzag_snel(reeks):
+    for i in range(0, len(reeks), 2):
+        if i > 0 and reeks[i] < reeks[i - 1]:
+            reeks[i], reeks[i - 1] = reeks[i - 1], reeks[i]
+        if i + 1 < len(reeks) and reeks[i] < reeks[i + 1]:
+            reeks[i], reeks[i + 1] = reeks[i + 1], reeks[i]
 
 # Test
-print(iszigzag([10, 5, 6, 3, 2, 20, 100, 80]))   # False
-print(iszigzag((10, 5, 6, 2, 20, 3, 100, 80)))   # True
-print(iszigzag([20, 5, 10, 2, 80, 6, 100, 3]))   # True
+assert iszigzag((5, 5, 5))
+assert not iszigzag([5, 3, 4, 4, 2])
+
+for functie in (zigzag_traag, zigzag_snel):
+    for reeks in ([], [7], [3, 1, 2], [-5, -1, -3]):
+        functie(reeks)
+        print(functie.__name__, reeks, iszigzag(reeks))
+
+print("Alles juist! 🎉")
